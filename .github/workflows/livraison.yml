@@ -55,3 +55,47 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: APP_VERSION=${{ steps.meta.outputs.version }}
+  
+  staging:
+    name: Déployer en staging
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    environment: staging
+    concurrency: staging
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+    
+      - name: Déployer sous le projet pretmatos-staging
+      # À compléter : déployer sous le projet pretmatos-staging, sur le port 8090, l'image
+      # sha-<7 caractères> de ce commit, avec le secret DB_PASSWORD de l'environnement
+
+      - name: Vérifier que //api/health annonce bien cette version
+      # À compléter : vérifier que /api/health annonce bien cette version
+
+      - name: Même en cas d'échec, supprimer les images de plus de 72 heures
+        if: always()
+      # À compléter : même en cas d'échec, supprimer les images de plus de 72 heures
+  
+  production:
+    name: Déployer en production
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    environment: production
+    concurrency: production
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+    
+      - name: Déployer sous le projet pretmatos-prod
+      # À compléter : déployer sous le projet pretmatos-staging, sur le port 8090, l'image
+      # sha-<7 caractères> de ce commit, avec le secret DB_PASSWORD de l'environnement
+
+      - name: Vérifier que //api/health annonce bien cette version
+      # À compléter : vérifier que /api/health annonce bien cette version
+
+      - name: Même en cas d'échec, supprimer les images de plus de 72 heures
+        if: always()
+      # À compléter : même en cas d'échec, supprimer les images de plus de 72 heures

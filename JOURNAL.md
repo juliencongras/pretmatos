@@ -25,3 +25,6 @@ docker: ghcr.io asked for a login: docker login ghcr.io (https://ghcr.io/token r
 
 Run 'docker run --help' for more information
 
+Pour la partie 4 je vais devoir refuser de changer les réglages Actions du dépôt et d'exigez l'approbation des workflows venus
+de forks. Sinon je ne pourrais pas continuer le TP. Je pourrais revenir dessus et régler tous les bugs des exercices précedents à la fin si j'ai le temps.
+Runner bien installé sur ma VM.
