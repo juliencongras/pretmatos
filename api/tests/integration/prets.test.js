@@ -53,3 +53,11 @@ describe('Les prêts, avec MySQL', () => {
     expect(liste.body.find((m) => m.id === 3).disponible).toBe(true);
   });
 });
+
+describe('Rendu matériel', () => {
+  it('enregistre un prêt, le rend et le rend une seconde fois', async () => {
+    const res = await request(app).post('/api/prets').send({ materielId: 1, emprunteur: 'Inès' });
+    const res2 = await request(app).put(`/api/prets/${pret.body.id}/retour`);
+    const res3 = await request(app).put(`/api/prets/${pret.body.id}/retour`);
+  });
+});

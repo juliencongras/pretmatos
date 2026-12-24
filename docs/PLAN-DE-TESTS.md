@@ -28,3 +28,5 @@ Est ce que validerId() accepte les opérations ? Est ce que 0+3 serait valide ?
 Faire un full test d'intégration ou une personne fait le parcours complet d'emprunter du matériel et de le retourner.
 Recette manuelle sur le staging :
 Je vérifierai que la version de l'application soit correcte, que l'application peut être naviguer au clavier et que la parcours complet de l'application est possible.
+
+un prêt déjà rendu ne peut pas être rendu une seconde fois (code 409).

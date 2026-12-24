@@ -59,3 +59,16 @@ describe('verifierDisponible', () => {
     }
   });
 });
+/*
+describe('verifierRendu', () => {
+  it('refuse un rendu déjà rendu (409)', () => {
+    try {
+      verifierDisponible({ id: 1, disponible: true });
+      expect.reachable();
+
+    } catch (err) {
+      expect(err.status).toBe(409);
+    }
+  });
+});
+*/
