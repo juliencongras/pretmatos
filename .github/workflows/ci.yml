@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main] 
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    name: Lint et tests unitaires
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+ 
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+ 
+      - name: Installer les dépendances
+        run: npm ci
+ 
+      - name: Lint
+        run: npm run lint
+ 
+      - name: Tests et couverture
+        run: npm run test:coverage
+ 
+      - name: Publier le rapport de couverture
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: couverture-api
+          path: api/coverage/
+          retention-days: 7
+  
+  integration:
+    name: Tests d'intégration (MySQL)
+    needs: [qualite]
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: pretmatos
+          MYSQL_ROOT_PASSWORD: R00t-PretMatos-2026
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+    # À compléter : les variables DB_* attendues par les tests
+    # À compléter : les étapes, dont l'initialisation de la base (voir la fiche pratique)
