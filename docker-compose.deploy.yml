@@ -1,0 +1,21 @@
+# Déploiement sur la VM. Variables attendues : REPO, IMAGE_TAG, HOST_PORT, DB_PASSWORD
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      # À compléter : la base pretmatos, l'utilisateur pretmatos et son mot de passe
+      #(lu dans DB_PASSWORD), et un mot de passe root aléatoire
+    # À compléter : le schéma dans /docker-entrypoint-initdb.d/ (voir la fiche pratique)
+    #et un volume nommé pour les données
+    # À compléter : un healthcheck
+    restart: unless-stopped
+
+  api:
+    image: ghcr.io/${REPO:?REPO manquant}-api:${IMAGE_TAG:?IMAGE_TAG manquant}
+    # À compléter : les variables DB_* pour joindre la base
+    # À compléter : publier le port 3000 de l'API sur le port HOST_PORT de la VM
+    # À compléter : ne démarrer qu'une fois la base saine
+    restart: unless-stopped
+
+  volumes:
+    # À compléter : la déclaration du volume
