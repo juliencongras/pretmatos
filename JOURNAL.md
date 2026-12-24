@@ -13,3 +13,4 @@ Tant pis je passe, je n'ai pas le choix, j'ai l'impression d'être un raté comp
 | FROM node:latest |---| Remplacé par une version exact : FROM node:26-alpine |
 | ENV DB_PASSWORD=Pr3tM@tos-dev |---| Mot de passe en dur visible sur le repo remplacer par la variable environement de .env (Malheuresement je ne sait pas comment faire) |
 Le correctif d'enlever .env du repo rique de ne pas suffire car des personnes pourraient aller voir les commits précédents por voir ce qui a changer.
+Malheuresement Trivy bloque ma pull request et je n'ai pas le temps de débugger.
