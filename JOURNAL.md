@@ -14,3 +14,14 @@ Tant pis je passe, je n'ai pas le choix, j'ai l'impression d'être un raté comp
 | ENV DB_PASSWORD=Pr3tM@tos-dev |---| Mot de passe en dur visible sur le repo remplacer par la variable environement de .env (Malheuresement je ne sait pas comment faire) |
 Le correctif d'enlever .env du repo rique de ne pas suffire car des personnes pourraient aller voir les commits précédents por voir ce qui a changer.
 Malheuresement Trivy bloque ma pull request et je n'ai pas le temps de débugger.
+Je crois que j'ai mal lu et ce n'est pas que Trivy bloque ma pull request, juste que ca renvoie une erreur, il me semble avoir le main à jour.
+Je ne peut quand même pas avoir de releases à cause de ça.
+
+kiri run --rm -p 3001:3000 ghcr.io/juliencongras/pretmatos-api:1.0.0
+Me renvoie :
+Unable to find image 'ghcr.io/juliencongras/pretmatos-api:1.0.0' locally
+1.0.0: Pulling from juliencongras/pretmatos-api
+docker: ghcr.io asked for a login: docker login ghcr.io (https://ghcr.io/token returned HTTP 403: unauthorized: incorrect username or password)
+
+Run 'docker run --help' for more information
+
